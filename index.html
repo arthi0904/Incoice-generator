@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Generator with Sidebar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <h2>Dashboard</h2>
+      <p><b>Total Invoices:</b> <span id="totalInvoices">0</span></p>
+      <p><b>Total Amount:</b> ₹<span id="totalAmount">0</span></p>
+      <button onclick="showInvoiceForm()">+ Create Invoice</button>
+    </div>
+  </div>
+  <div class="main">
+    <div id="invoiceForm" class="hidden">
+      <h2>Create Invoice</h2>
+      <h3>Customer Information</h3>
+      <div class="customer-info">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="custName">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" id="custPhone">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="text" id="custEmail">
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="invDate">
+        </div>
+        <div class="form-group span-2">
+          <label>Place</label>
+          <input type="text" id="custPlace">
+        </div>
+      </div>
+      <h3>Product Information</h3>
+      <table id="productTable">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>GST %</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button class="btn-success action" onclick="addProduct()">+ Add Product</button>
+
+      <h3>Summary</h3>
+      <p>Subtotal: ₹<span id="subTotal">0</span></p>
+      <p>Total GST: ₹<span id="totalGST">0</span></p>
+      <p><b>Grand Total: ₹<span id="grandTotal">0</span></b></p>
+
+      <button class="btn-primary action" onclick="generateInvoice()">Generate Invoice</button>
+      <button class="btn-danger action" onclick="cancelInvoice()">Cancel</button>
+    </div>
+
+    <div id="invoiceOutput" class="hidden">
+      <h2>Invoice</h2>
+      <div id="invoiceContent"></div>
+      <button class="btn-primary action" onclick="downloadPDF()">Download PDF</button>
+      <button class="btn-success action" onclick="backToForm()">Back</button>
+    </div>
+  </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="javascript/script.js"></script>
+  </body>
+</html>
